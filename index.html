@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="028feats - 全国対応のミュージックビデオ・映像制作。撮影、編集からMIX・ビート制作まで、アーティストの表現をサポートします。">
+  <title>028feats | MUSIC VIDEO PRODUCTION</title>
+  <style>
+    :root{--black:#111;--paper:#f1eee7;--white:#f8f6f0;--red:#e94732;--muted:#a7a39d;--line:#383838;--blue:#244fa0}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{margin:0;background:var(--black);color:var(--white);font-family:Arial,"Noto Sans JP",sans-serif;line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+    .header{height:76px;position:sticky;top:0;z-index:20;background:rgba(17,17,17,.94);backdrop-filter:blur(12px);border-bottom:1px solid #333}
+    .head-inner{height:100%;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-weight:950;letter-spacing:.09em;font-size:24px}
+    .logo span{color:var(--red)}
+    .nav{display:flex;gap:26px;align-items:center;font-size:12px;letter-spacing:.12em}
+    .nav a:hover{color:var(--red)}
+    .menu-btn{display:none;background:none;color:var(--white);border:1px solid #777;padding:8px 12px;letter-spacing:.1em}
+    .eyebrow{font-size:12px;letter-spacing:.18em;font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+    .dot{width:11px;height:11px;border-radius:50%;background:var(--red);display:inline-block;flex:none}
+    .hero{min-height:680px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 40%,#343434 0%,#191919 34%,#111 70%)}
+    .hero:after{content:"028";position:absolute;right:-2vw;bottom:-.27em;font-size:clamp(220px,43vw,600px);line-height:1;font-weight:950;letter-spacing:-.09em;color:rgba(255,255,255,.035);pointer-events:none}
+    .hero-content{position:relative;z-index:1;padding:100px 0}
+    h1{font-size:clamp(58px,10vw,138px);line-height:.82;letter-spacing:-.075em;margin:48px 0 34px;font-weight:950;text-transform:uppercase}
+    h1 .red{color:var(--red);display:block}
+    .hero-ja{font-size:clamp(21px,3vw,32px);font-weight:800;line-height:1.5;margin:0 0 20px}
+    .lead{max-width:720px;color:#b6b3ae;font-size:16px;line-height:2}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 24px;border:1px solid var(--white);font-weight:800;min-height:58px;transition:.2s}
+    .btn.primary{background:var(--red);border-color:var(--red);color:white}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:720px;margin-top:70px;border-top:1px solid #444}
+    .stat{padding:20px 20px 0 0;border-right:1px solid #444}
+    .stat+ .stat{padding-left:24px}
+    .stat:last-child{border:0}
+    .stat strong{font-size:clamp(22px,4vw,36px);display:block;line-height:1.2}
+    .stat small{color:#8d8984}
+    section{padding:112px 0}
+    .light{background:var(--paper);color:#111}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:46px}
+    .section-head h2{font-size:clamp(48px,8vw,88px);line-height:.9;letter-spacing:-.07em;margin:18px 0 0;font-weight:950}
+    .section-head h2 span{color:var(--red)}
+    .section-desc{max-width:460px;color:#aaa;margin:0}
+    .light .section-desc{color:#666}
+    .works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .work{display:block;background:#1b1b1b;border:1px solid #333;overflow:hidden;transition:.25s}
+    .work:hover{transform:translateY(-4px);border-color:var(--red)}
+    .work-thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#262626,#080808);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .work-thumb:before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,transparent 25%,rgba(233,71,50,.18),transparent 70%)}
+    .work-thumb b{font-size:clamp(24px,5vw,54px);letter-spacing:-.06em;color:#777;z-index:1}
+    .work-thumb small{position:absolute;top:14px;left:14px;background:var(--paper);color:#111;padding:5px 10px;font-size:10px;letter-spacing:.12em}
+    .work-info{padding:18px 20px 22px}
+    .work-info h3{font-size:22px;margin:0 0 4px}
+    .work-info p{color:#aaa;margin:0;font-size:13px}
+    .play{color:var(--red);font-weight:800;margin-top:14px;display:inline-block}
+    .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 34px}
+    .service{padding:30px 0;border-bottom:1px solid #bcb8b0}
+    .service-num{color:var(--red);font-size:42px;font-weight:950;line-height:1}
+    .service h3{font-size:24px;margin:12px 0 6px}
+    .service p{color:#68645e;margin:0;max-width:500px}
+    .price-section{background:#171717;color:var(--white);border-top:1px solid #333;border-bottom:1px solid #333}
+    .price-card{max-width:850px;margin:0 auto;border:1px solid #555;padding:clamp(26px,5vw,56px);text-align:center;background:linear-gradient(145deg,#202020,#111)}
+    .price-kicker{color:var(--red);font-weight:900;letter-spacing:.18em;font-size:12px}
+    .price-label{font-size:clamp(18px,3vw,26px);font-weight:800;margin:14px 0 22px}
+    .price-old{font-size:clamp(20px,4vw,30px);color:#888;text-decoration:line-through;text-decoration-thickness:2px}
+    .price-now{font-size:clamp(58px,11vw,104px);font-weight:950;line-height:1;color:var(--red);letter-spacing:-.06em;margin:8px 0}
+    .price-now small{font-size:.38em;letter-spacing:0}
+    .price-caption{color:#c4c0b9;margin:14px auto 0;max-width:600px}
+    .price-note{font-size:12px;color:#888;margin:22px 0 0}
+    .work-thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:.3s}
+    .work:hover .work-thumb img{transform:scale(1.04)}
+    .work-thumb:before{z-index:1}
+    .work-thumb small{z-index:2}
+    .band{background:var(--blue);color:#fff;padding:74px 0}
+    .band-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .band h2{font-size:clamp(30px,5vw,54px);line-height:1.1;margin:0 0 12px;letter-spacing:-.04em}
+    .band p{margin:0;color:#d8e0f1}
+    .band .btn{background:#111;border-color:#111;white-space:nowrap}
+    .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .why{border-top:2px solid #111;padding-top:24px}
+    .why b{font-size:42px;color:var(--red)}
+    .why h3{font-size:22px;margin:10px 0}
+    .why p{color:#666;margin:0}
+    .flow{background:#e9e5dc;color:#111}
+    .flow-list{border-top:1px solid #aaa}
+    .flow-item{display:grid;grid-template-columns:100px 1fr;gap:20px;padding:25px 0;border-bottom:1px solid #aaa;align-items:center}
+    .flow-item b{font-size:42px;color:var(--red);line-height:1}
+    .flow-item h3{margin:0;font-size:22px}
+    .flow-item p{margin:4px 0 0;color:#666}
+    .contact{background:#111;text-align:center;padding:110px 0 140px}
+    .contact h2{font-size:clamp(48px,9vw,104px);line-height:.9;letter-spacing:-.07em;margin:24px 0}
+    .contact h2 span{color:var(--red)}
+    .contact p{color:#aaa}
+    .contact .btn{margin-top:24px;min-width:270px}
+    footer{padding:45px 0 110px;color:#777;font-size:12px;letter-spacing:.08em}
+    .foot-inner{display:flex;justify-content:space-between;gap:24px;align-items:end}
+    .foot-logo{font-size:28px;font-weight:950;color:var(--white)}
+    .sticky-cta{display:none}
+    .note{font-size:12px;color:#888;margin-top:24px}
+    @media(max-width:700px){
+      .wrap{width:calc(100% - 36px)}
+      .header{height:68px}
+      .menu-btn{display:block}
+      .nav{display:none;position:absolute;left:0;right:0;top:68px;background:#171717;padding:22px 24px 26px;flex-direction:column;align-items:stretch;gap:18px;border-bottom:1px solid #444}
+      .nav.open{display:flex}
+      .hero{min-height:700px}
+      .hero-content{padding:78px 0 110px}
+      h1{margin:42px 0 28px;font-size:clamp(58px,15vw,100px)}
+      .lead{font-size:14px}
+      .actions{display:grid}
+      .btn{width:100%}
+      .stats{margin-top:54px}
+      .stat{padding-right:8px}
+      .stat+ .stat{padding-left:10px}
+      .stat small{font-size:10px}
+      section{padding:78px 0}
+      .section-head{display:block;margin-bottom:32px}
+      .section-head h2{font-size:58px;margin-bottom:18px}
+      .works-grid{grid-template-columns:1fr;gap:14px}
+      .service-grid{grid-template-columns:1fr}
+      .band-inner{display:block}
+      .band .btn{margin-top:24px}
+      .why-grid{grid-template-columns:1fr;gap:30px}
+      .flow-item{grid-template-columns:64px 1fr;gap:12px}
+      .flow-item b{font-size:34px}
+      .contact{padding:82px 0 130px}
+      .foot-inner{display:block}
+      .sticky-cta{display:block;position:fixed;z-index:30;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(17,17,17,.96);border-top:1px solid #333}
+      .sticky-cta a{display:block;text-align:center;background:var(--red);padding:12px 10px;font-weight:850}
+      footer{padding-bottom:110px}
+    }
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top">028<span>feats</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">MENU +</button>
+    <nav class="nav" id="nav">
+      <a href="#works">WORKS / 実績</a><a href="#service">SERVICE</a><a href="#price">料金</a><a href="#about">ABOUT</a><a href="#flow">FLOW</a><a href="#contact">CONTACT ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-content">
+      <div class="eyebrow"><i class="dot"></i> 028FEATS / MUSIC VIDEO PRODUCTION</div>
+      <h1>YOUR VISION.<span class="red">OUR CREATION.</span></h1>
+      <p class="hero-ja">映像と音楽で、<br>アーティストの世界観を形にする。</p>
+      <p class="lead">ミュージックビデオの企画・撮影・編集から、楽曲のMIXやビート制作まで。028featsは、アーティストの表現を映像と音でトータルにサポートします。全国撮影対応。</p>
+      <div class="actions">
+        <a class="btn primary line-link" href="#contact">LINEで無料相談する ↗</a>
+        <a class="btn" href="#works">制作実績を見る ↓</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>全国</strong><small>撮影対応エリア</small></div>
+        <div class="stat"><strong>VIDEO</strong><small>メインサービス</small></div>
+        <div class="stat"><strong>MUSIC</strong><small>音楽制作にも対応</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow"><i class="dot"></i> 028FEATS / SELECTED WORKS</div><h2>THE <span>WORKS.</span></h2></div>
+        <p class="section-desc">これまでに手がけた映像作品の一部をご紹介します。サムネイルを押すとYouTubeで作品をご覧いただけます。</p>
+      </div>
+      <div class="works-grid">
+        <a class="work" href="https://youtu.be/UKTQTTkBBqs" target="_blank" rel="noopener noreferrer"><div class="work-thumb"><img src="https://i.ytimg.com/vi/UKTQTTkBBqs/hqdefault.jpg" alt="映像作品 01 YouTubeサムネイル" loading="lazy"><small>01 / YOUTUBE</small></div><div class="work-info"><h3>映像作品 01</h3><p>028FEATS / VIDEO WORK</p><span class="play">YouTubeで見る ↗</span></div></a>
+        <a class="work" href="https://youtu.be/adZJr7XI1XI" target="_blank" rel="noopener noreferrer"><div class="work-thumb"><img src="https://i.ytimg.com/vi/adZJr7XI1XI/hqdefault.jpg" alt="映像作品 02 YouTubeサムネイル" loading="lazy"><small>02 / YOUTUBE</small></div><div class="work-info"><h3>映像作品 02</h3><p>028FEATS / VIDEO WORK</p><span class="play">YouTubeで見る ↗</span></div></a>
+        <a class="work" href="https://youtu.be/7Dp6jIJrriI" target="_blank" rel="noopener noreferrer"><div class="work-thumb"><img src="https://i.ytimg.com/vi/7Dp6jIJrriI/hqdefault.jpg" alt="映像作品 03 YouTubeサムネイル" loading="lazy"><small>03 / YOUTUBE</small></div><div class="work-info"><h3>映像作品 03</h3><p>028FEATS / VIDEO WORK</p><span class="play">YouTubeで見る ↗</span></div></a>
+        <a class="work" href="https://youtu.be/lPah13ooM2A" target="_blank" rel="noopener noreferrer"><div class="work-thumb"><img src="https://i.ytimg.com/vi/lPah13ooM2A/hqdefault.jpg" alt="映像作品 04 YouTubeサムネイル" loading="lazy"><small>04 / YOUTUBE</small></div><div class="work-info"><h3>映像作品 04</h3><p>028FEATS / VIDEO WORK</p><span class="play">YouTubeで見る ↗</span></div></a>
+        <a class="work" href="https://youtu.be/b1WLf80721o" target="_blank" rel="noopener noreferrer"><div class="work-thumb"><img src="https://i.ytimg.com/vi/b1WLf80721o/hqdefault.jpg" alt="映像作品 05 YouTubeサムネイル" loading="lazy"><small>05 / YOUTUBE</small></div><div class="work-info"><h3>映像作品 05</h3><p>028FEATS / VIDEO WORK</p><span class="play">YouTubeで見る ↗</span></div></a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="service">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow"><i class="dot"></i> WHAT WE DO</div><h2>OUR <span>SERVICE.</span></h2></div>
+        <p class="section-desc">映像制作を中心に、作品づくりに必要な音楽面までサポート。必要な内容を組み合わせてご依頼いただけます。</p>
+      </div>
+      <div class="service-grid">
+        <article class="service"><div class="service-num">01</div><h3>ミュージックビデオ制作</h3><p>企画・撮影・編集まで、楽曲やアーティストの世界観に合わせたMVを制作。</p></article>
+        <article class="service"><div class="service-num">02</div><h3>撮影・映像編集</h3><p>アーティスト撮影、ライブ映像、プロモーション映像など幅広く対応。</p></article>
+        <article class="service"><div class="service-num">03</div><h3>縦型ショート動画</h3><p>Instagram Reels・TikTok・YouTube Shorts向けの告知・プロモーション動画。</p></article>
+        <article class="service"><div class="service-num">04</div><h3>MIX・マスタリング</h3><p>ボーカルや楽曲の音を整え、リリースに向けたサウンドを仕上げます。</p></article>
+        <article class="service"><div class="service-num">05</div><h3>ビート制作</h3><p>アーティストのイメージや方向性に合わせたオリジナルビートを制作。</p></article>
+        <article class="service"><div class="service-num">06</div><h3>楽曲プロデュース</h3><p>ビート・ボーカル・音作りを含め、楽曲全体の制作をサポート。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="price-section" id="price">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow"><i class="dot"></i> OPENING CAMPAIGN / 期間限定価格</div><h2>OPENING <span>PRICE.</span></h2></div>
+        <p class="section-desc">028featsのスタートを記念したオープニングキャンペーン。まずは基本プランを特別価格でご案内します。</p>
+      </div>
+      <div class="price-card">
+        <div class="price-kicker">OPENING SALE</div>
+        <div class="price-label">映像制作 基本料金</div>
+        <div class="price-old">通常 80,000円</div>
+        <div class="price-now">50,000<small>円</small></div>
+        <div class="price-caption">オープニングキャンペーン価格</div>
+        <p class="price-note">※撮影内容・撮影地域・編集内容・オプション等により料金が変動する場合があります。交通費などが発生する場合は、事前にお見積もりでご案内します。</p>
+        <a class="btn primary line-link" href="#contact" style="margin-top:26px">この価格について無料相談する ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap band-inner">
+      <div><h2>FROM IDEA<br>TO RELEASE.</h2><p>まずは楽曲・イメージ・予算のどれか一つから。全国オンライン相談可能。</p></div>
+      <a class="btn line-link" href="#contact">無料相談する ↗</a>
+    </div>
+  </div>
+
+  <section class="light" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow"><i class="dot"></i> WHY 028FEATS</div><h2>MAKE IT <span>REAL.</span></h2></div>
+        <p class="section-desc">撮影して終わりではなく、アーティストが作品を届けるところまで考えた制作を目指します。</p>
+      </div>
+      <div class="why-grid">
+        <article class="why"><b>01</b><h3>映像を軸に一貫制作</h3><p>企画から撮影・編集まで、作品の方向性を共有しながら制作します。</p></article>
+        <article class="why"><b>02</b><h3>音楽制作にも対応</h3><p>映像だけでなく、MIXやビート制作も相談できる制作チームです。</p></article>
+        <article class="why"><b>03</b><h3>全国撮影対応</h3><p>地域を問わずご相談可能。遠方の場合の交通費等は事前にお見積もりします。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow" id="flow">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow"><i class="dot"></i> FROM FIRST CONTACT TO DELIVERY</div><h2>HOW WE <span>WORK.</span></h2></div>
+        <p class="section-desc">ご相談から納品まで、内容とスケジュールを確認しながら進めます。</p>
+      </div>
+      <div class="flow-list">
+        <div class="flow-item"><b>01</b><div><h3>相談・ヒアリング</h3><p>LINEで楽曲・イメージ・希望予算・撮影地域などを共有。</p></div></div>
+        <div class="flow-item"><b>02</b><div><h3>企画・お見積もり</h3><p>内容や撮影プランを組み立て、料金とスケジュールをご案内。</p></div></div>
+        <div class="flow-item"><b>03</b><div><h3>撮影・制作</h3><p>企画に沿って撮影・編集。必要に応じて音楽制作も進行。</p></div></div>
+        <div class="flow-item"><b>04</b><div><h3>確認・納品</h3><p>仕上がりをご確認いただき、合意した形式で納品。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="eyebrow" style="justify-content:center"><i class="dot"></i> READY WHEN YOU ARE / 028FEATS</div>
+      <h2>YOUR PROJECT.<br><span>OUR NEXT MOVE.</span></h2>
+      <p>撮影・映像制作・音楽制作について、まずはお気軽にご相談ください。</p>
+      <a class="btn primary line-link" href="mailto:hello@028feats.example">お問い合わせ ↗</a>
+      <p class="note">LINE公式アカウントのURL設定後、ボタンをLINE相談に切り替えます。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div><div class="foot-logo">028feats</div><div>MUSIC VIDEO PRODUCTION / MUSIC CREATION</div></div>
+    <div>JAPAN / NATIONWIDE<br>© 2026 028feats. ALL RIGHTS RESERVED.</div>
+  </div>
+</footer>
+<div class="sticky-cta"><a class="line-link" href="#contact">CONTACT / 無料相談する ↗</a></div>
+
+<script>
+  // 公開前にLINE公式アカウントのURLを設定してください。
+  const LINE_URL = "";
+  document.querySelectorAll(".line-link").forEach(link => {
+    if (LINE_URL) link.href = LINE_URL;
+    else link.addEventListener("click", event => {
+      if (link.getAttribute("href") === "#contact") return;
+      event.preventDefault();
+      document.querySelector("#contact").scrollIntoView({behavior:"smooth"});
+    });
+  });
+  const menuBtn = document.getElementById("menuBtn");
+  const nav = document.getElementById("nav");
+  menuBtn.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "CLOSE ×" : "MENU +";
+  });
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded","false");
+    menuBtn.textContent = "MENU +";
+  }));
+</script>
+</body>
+</html>
